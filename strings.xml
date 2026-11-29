@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Gece Modu</string>
+    <string name="toggle_name">Gece Modu Aç/Kapat</string>
+    <string name="key_service_name">Gece Modu Kumanda Kısayolu</string>
+    <string name="key_service_desc">Uygulamada seçtiğiniz tek bir kumanda tuşunu dinler ve Gece Modu profilleri arasında geçiş yapar. Başka hiçbir tuşa ve ekran içeriğine dokunmaz.</string>
+</resources>

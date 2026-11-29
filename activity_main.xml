@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="48dp"
+        android:paddingEnd="48dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="🌙  Gece Modu"
+                android:textColor="@color/text"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/txtStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/accent"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- İzin uyarısı -->
+        <LinearLayout
+            android:id="@+id/cardPermission"
+            style="@style/Card"
+            android:visibility="gone">
+            <TextView style="@style/H" android:text="⚠ Ekran üstü gösterme izni gerekli" />
+            <TextView
+                style="@style/Muted"
+                android:layout_marginBottom="10dp"
+                android:text="Karartma katmanının Netflix, YouTube vb. üzerinde görünmesi için 'Diğer uygulamaların üzerinde göster' izni lazım. Ayarlar ekranı açılmazsa bilgisayardan şu komutu bir kez çalıştırın:" />
+            <TextView
+                android:id="@+id/txtAdb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textColor="@color/text"
+                android:textIsSelectable="false"
+                android:textSize="13sp"
+                android:layout_marginBottom="10dp" />
+            <Button android:id="@+id/btnPermission" style="@style/Btn" android:text="İzin ekranını aç" />
+        </LinearLayout>
+
+        <!-- Profiller -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/H" android:text="Profil" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/btnOff" style="@style/Btn" android:text="Kapalı" />
+                <Button android:id="@+id/btnNight" style="@style/Btn" android:text="🌙  Gece" />
+                <Button android:id="@+id/btnCinema" style="@style/Btn" android:text="🎬  Sinema Karanlığı" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Ayarlar -->
+        <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/txtEditing" style="@style/H" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="230dp"
+                    android:layout_height="wrap_content"
+                    android:text="Karartma (parlaklık kısma)"
+                    android:textSize="15sp" />
+                <SeekBar
+                    android:id="@+id/seekDim"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="44dp"
+                    android:background="@drawable/seek_bg"
+                    android:focusable="true"
+                    android:max="90" />
+                <TextView
+                    android:id="@+id/txtDim"
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:textColor="@color/accent"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginTop="6dp">
+                <TextView
+                    android:layout_width="230dp"
+                    android:layout_height="wrap_content"
+                    android:text="Sıcaklık (mavi ışık azaltma)"
+                    android:textSize="15sp" />
+                <SeekBar
+                    android:id="@+id/seekWarm"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="44dp"
+                    android:background="@drawable/seek_bg"
+                    android:focusable="true"
+                    android:max="100" />
+                <TextView
+                    android:id="@+id/txtWarm"
+                    android:layout_width="60dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:textColor="@color/accent"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
+                <Button android:id="@+id/btnReset" style="@style/Btn" android:text="Bu profili varsayılana döndür" />
+                <Button android:id="@+id/btnBoot" style="@style/Btn" />
+            </LinearLayout>
+            <TextView
+                style="@style/Muted"
+                android:layout_marginTop="8dp"
+                android:text="Kaydırıcıda sol/sağ tuşlarıyla ayarlayın. Profil açıksa değişiklik anında görünür." />
+        </LinearLayout>
+
+        <!-- Kısayol -->
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/H" android:text="Tek tuş kısayolu" />
+            <TextView
+                android:id="@+id/txtHotkey"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="15sp"
+                android:layout_marginBottom="4dp" />
+            <TextView
+                android:id="@+id/txtA11y"
+                style="@style/Muted"
+                android:layout_marginBottom="10dp" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/btnLearn" style="@style/Btn" android:text="Tuş öğret" />
+                <Button android:id="@+id/btnA11y" style="@style/Btn" android:text="Erişilebilirlik ayarları" />
+                <Button android:id="@+id/btnClearKey" style="@style/Btn" android:text="Kısayolu kaldır" />
+            </LinearLayout>
+            <TextView
+                style="@style/Muted"
+                android:layout_marginTop="8dp"
+                android:text="Seçtiğiniz tuş her basışta: Kapalı → Gece → Sinema Karanlığı → Kapalı. Bu tuş artık eski işini yapmaz, az kullandığınız bir tuş seçin. Kısayol istemezseniz ana ekrandaki 'Gece Modu Aç/Kapat' simgesini de kullanabilirsiniz." />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="6dp"
+            android:text="Design: Ali Kıyak  ·  v1.0"
+            android:textColor="@color/muted"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

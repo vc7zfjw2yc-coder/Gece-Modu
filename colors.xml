@@ -1,0 +1,8 @@
+<resources>
+    <color name="bg">#0E0E16</color>
+    <color name="card">#181824</color>
+    <color name="btn">#262636</color>
+    <color name="accent">#FFB04D</color>
+    <color name="text">#F0ECE4</color>
+    <color name="muted">#9A97A6</color>
+</resources>
