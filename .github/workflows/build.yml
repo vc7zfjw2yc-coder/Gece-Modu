@@ -17,10 +17,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
+      - name: Proje klasörünü bul
+        run: |
+          f=$(find . -name settings.gradle.kts -not -path './.git/*' | head -1)
+          if [ -z "$f" ]; then echo "settings.gradle.kts bulunamadı! Dosyalar yüklenmemiş."; ls -R | head -50; exit 1; fi
+          echo "PROJ=$(dirname "$f")" >> $GITHUB_ENV
+          echo "Proje klasörü: $(dirname "$f")"
       - name: Release APK derle
-        run: gradle assembleRelease --no-daemon
+        run: cd "$PROJ" && gradle assembleRelease --no-daemon
       - name: APK adını düzenle
-        run: cp app/build/outputs/apk/release/app-release.apk GeceModu.apk
+        run: cp "$PROJ"/app/build/outputs/apk/release/app-release.apk GeceModu.apk
       - uses: actions/upload-artifact@v4
         with:
           name: GeceModu-APK
