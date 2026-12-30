@@ -19,4 +19,4 @@ Tüm uygulamaların (Netflix, YouTube…) üstüne şeffaf bir karartma + sıcak
 - Katman pikselleri karartır; lambanın ışık gücünü düşürmez. Siyah seviyesi için cihazın kendi parlaklık/eko ayarı ayrıca kullanılabilir.
 - APK sabit anahtarla imzalanır, yeni sürümler eskisinin üstüne kurulur.
 
-Design: Ali Kıyak
+Yönetici: Ali Kıyak

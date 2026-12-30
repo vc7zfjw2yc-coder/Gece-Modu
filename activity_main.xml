@@ -175,7 +175,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:layout_marginTop="6dp"
-            android:text="Design: Ali Kıyak  ·  v1.0"
+            android:text="Yönetici: Ali Kıyak  ·  v1.0"
             android:textColor="@color/muted"
             android:textSize="13sp" />
     </LinearLayout>
